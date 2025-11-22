@@ -5,6 +5,7 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/AppSidebar';
 import Header from '@/components/Header';
 import { ThemeProvider } from '@/context/theme-provider';
+import { Toaster } from 'sonner';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -52,11 +53,12 @@ export default function RootLayout({
               <AppSidebar variant='inset' />
               <SidebarInset>
                 <Header />
-                <div className='mx-auto w-full max-w-7xl p-5'>{children}</div>
+                <div className='mx-auto w-full max-w-5xl p-5'>{children}</div>
               </SidebarInset>
             </SidebarProvider>
           </main>
         </ThemeProvider>
+        <Toaster richColors />
       </body>
     </html>
   );
